@@ -17,3 +17,4 @@ pruebas/** export-ignore
 .gitattributes export-ignore
 README.md export-ignore
 DESPLIEGUE.md export-ignore
+despliegue/** export-ignore
