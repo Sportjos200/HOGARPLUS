@@ -29,7 +29,7 @@ Hecho con **PHP 8 + MySQL/MariaDB** (XAMPP), **Materialize CSS**, **jQuery** y *
 ¿Quieres publicarlo en internet? Sigue la guía [DESPLIEGUE.md](DESPLIEGUE.md) (InfinityFree, gratis).
 
 La ruta base se calcula sola, así que el sistema también funciona si la carpeta tiene otro nombre.
-Si tu MySQL usa otro usuario o contraseña, cámbialos en `conexion/conexion.php`.
+Si tu MySQL usa otro usuario o contraseña, copia `extend/config.local.example.php` como `extend/config.local.php` y pon tus datos.
 
 > ¿Ya tenías la base de datos de la versión anterior? Ejecuta `database/migracion_v2.sql`.
 > Conserva los datos y convierte fechas, encargados y contraseñas al formato nuevo.
