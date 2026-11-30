@@ -10,3 +10,9 @@ Vista/usuario/foto_perfil/*
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Datos de conexion del hosting (contienen la clave)
+extend/config.local.php
+
+# Paquete para subir al hosting
+*.zip

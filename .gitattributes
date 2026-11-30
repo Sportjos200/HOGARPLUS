@@ -9,3 +9,11 @@
 *.ttf binary
 *.woff binary
 *.woff2 binary
+
+# No incluir en el ZIP para el hosting (git archive)
+database/** export-ignore
+pruebas/** export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+README.md export-ignore
+DESPLIEGUE.md export-ignore

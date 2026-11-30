@@ -10,12 +10,17 @@ if (basename(dirname($_SERVER['SCRIPT_FILENAME'])) != 'login') {
     require_once __DIR__ . '/../extend/permiso.php';
 }
 
-// Datos de conexion (XAMPP por defecto). Cambialos si tu MySQL usa otro usuario o clave.
-const BD_HOST = 'localhost';
-const BD_USUARIO = 'root';
-const BD_CLAVE = '';
-const BD_NOMBRE = 'bdhogarplus';
-const BD_PUERTO = 3306;
+// Datos de conexion. En el hosting se definen en extend/config.local.php
+// (ese archivo no se sube a GitHub; copia extend/config.local.example.php).
+// Si no existe, se usan los valores de XAMPP.
+if (is_file(__DIR__ . '/../extend/config.local.php')) {
+    require_once __DIR__ . '/../extend/config.local.php';
+}
+defined('BD_HOST')    || define('BD_HOST', 'localhost');
+defined('BD_USUARIO') || define('BD_USUARIO', 'root');
+defined('BD_CLAVE')   || define('BD_CLAVE', '');
+defined('BD_NOMBRE')  || define('BD_NOMBRE', 'bdhogarplus');
+defined('BD_PUERTO')  || define('BD_PUERTO', 3306);
 
 // Los errores de MySQL se lanzan como excepciones (mysqli_sql_exception).
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);

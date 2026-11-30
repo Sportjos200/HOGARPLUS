@@ -26,6 +26,8 @@ Hecho con **PHP 8 + MySQL/MariaDB** (XAMPP), **Materialize CSS**, **jQuery** y *
    ```
 4. Abre **http://localhost/HOGARPLUS/**
 
+¿Quieres publicarlo en internet? Sigue la guía [DESPLIEGUE.md](DESPLIEGUE.md) (InfinityFree, gratis).
+
 La ruta base se calcula sola, así que el sistema también funciona si la carpeta tiene otro nombre.
 Si tu MySQL usa otro usuario o contraseña, cámbialos en `conexion/conexion.php`.
 
