@@ -1,0 +1,11 @@
+# Normalizar saltos de linea en el repositorio.
+* text=auto
+# Los scripts de Bash deben usar LF aunque se clonen en Windows.
+*.sh text eol=lf
+# Archivos binarios
+*.png binary
+*.jpg binary
+*.eot binary
+*.ttf binary
+*.woff binary
+*.woff2 binary

@@ -1,0 +1,12 @@
+# Fotos de perfil que suben los usuarios (se conserva solo la foto por defecto)
+Vista/usuario/foto_perfil/*
+!Vista/usuario/foto_perfil/perfil.png
+
+# Configuracion local de herramientas y editores
+.claude/
+.vscode/
+.idea/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

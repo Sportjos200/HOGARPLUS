@@ -1,0 +1,233 @@
+/* ============================================================
+   HOGARPLUS - Estilos propios
+   Paleta azul (de claro a oscuro):
+     #7AD0E4  #1FC0DA  #00B3DC  #00A8D5  #008FB4  #00667D  #003B45
+   Se carga despues de Materialize; por eso algunas reglas usan
+   !important (Materialize tambien lo usa en sus clases de color).
+   ============================================================ */
+:root {
+    --hp-1: #7AD0E4;   /* celeste claro */
+    --hp-2: #1FC0DA;   /* turquesa */
+    --hp-3: #00B3DC;   /* azul cielo */
+    --hp-4: #00A8D5;   /* azul medio */
+    --hp-5: #008FB4;   /* azul principal */
+    --hp-6: #00667D;   /* azul petroleo */
+    --hp-7: #003B45;   /* azul noche */
+    --hp-fondo: #EAF7FB; /* tinte muy claro de --hp-1 para el fondo */
+}
+
+/* ---------- Estructura ---------- */
+header, main, footer {padding-left: 300px;}
+.button-collpase{display: none;}
+@media only screen and (max-width : 992px)
+    {
+        header, main, footer {padding-left: 0;}
+        .button-collpase{display: inherit;}
+    }
+
+body {
+    background-color: var(--hp-fondo);
+    color: var(--hp-7);
+}
+
+img{
+    width: 50%;
+    height: auto;
+    align-self: center;
+}
+
+#imgpastel{
+    width: 50%;
+    height: auto;
+}
+
+/* ---------- Barra superior ---------- */
+nav{
+    background: linear-gradient(90deg, var(--hp-7), var(--hp-6));
+    height: 100px;
+    box-shadow: 0 2px 6px rgba(0, 59, 69, .35);
+}
+
+/* Barra de busqueda (antes marron) */
+nav.brown,
+.brown.lighten-3 {
+    background: var(--hp-4) !important;
+    height: auto;
+    border-radius: 4px;
+}
+nav .input-field input[type=search] { color: #fff; }
+nav .input-field input[type=search]:focus { background-color: var(--hp-5); }
+nav .input-field label i,
+nav .input-field i { color: #fff; }
+
+/* ---------- Menu lateral ---------- */
+.side-nav,
+.side-nav.grey.lighten-4 {
+    background-color: var(--hp-7) !important;
+}
+.side-nav li > a,
+.side-nav .collapsible-header {
+    color: #fff;
+}
+.side-nav li > a > i,
+.side-nav li > a > i.material-icons,
+.side-nav .collapsible-header i {
+    color: var(--hp-1);
+}
+.side-nav li > a:hover,
+.side-nav .collapsible-header:hover,
+.side-nav .collapsible-header.active {
+    background-color: var(--hp-6);
+}
+/* Submenus desplegables: Materialize les pone fondo blanco
+   (.side-nav.fixed .collapsible-body), por eso se fuerza el azul. */
+.side-nav .collapsible-body,
+.side-nav.fixed .collapsible-body,
+.side-nav .collapsible-body li,
+.side-nav.fixed .collapsible-body li {
+    background-color: var(--hp-6) !important;
+}
+.side-nav .collapsible-body li a,
+.side-nav.fixed .collapsible-body li a {
+    color: #fff !important;
+}
+.side-nav .collapsible-body li a i,
+.side-nav.fixed .collapsible-body li a i {
+    color: var(--hp-1) !important;
+}
+.side-nav .collapsible-body li a:hover,
+.side-nav.fixed .collapsible-body li a:hover,
+.side-nav .collapsible-body li.active,
+.side-nav.fixed .collapsible-body li.active {
+    background-color: var(--hp-5) !important;
+}
+.side-nav .collapsible-body .divider {
+    background-color: rgba(122, 208, 228, .2) !important;
+}
+.side-nav .divider {
+    background-color: rgba(122, 208, 228, .25);
+}
+.side-nav .userView {
+    background: linear-gradient(160deg, var(--hp-5), var(--hp-7));
+}
+.side-nav .userView .green-text,
+.side-nav .green-text {
+    color: var(--hp-1) !important;
+}
+
+/* ---------- Tarjetas ---------- */
+.card {
+    border-top: 4px solid var(--hp-3);
+}
+.card .card-title {
+    color: var(--hp-6);
+    font-weight: 500;
+}
+/* Tarjetas de encabezado (antes cian muy claro) */
+.cyan.lighten-5 {
+    background-color: var(--hp-1) !important;
+    color: var(--hp-7);
+}
+.cyan.lighten-5 .card-title { color: var(--hp-7); }
+.card-tabs + .card-content.grey.lighten-4,
+.card-content.grey.lighten-4 {
+    background-color: #F3FBFD !important;
+}
+
+/* ---------- Textos ---------- */
+.blue-text { color: var(--hp-6) !important; }
+a { color: var(--hp-5); }
+
+/* ---------- Botones ---------- */
+.btn, .btn-large,
+.btn.black, .btn-large.black {
+    background-color: var(--hp-5) !important;
+    color: #fff;
+}
+.btn:hover, .btn-large:hover,
+.btn.black:hover, .btn-large.black:hover,
+.btn:focus, .btn-large:focus {
+    background-color: var(--hp-4) !important;
+}
+.btn-floating {
+    background-color: var(--hp-3);
+}
+.btn-floating:hover {
+    background-color: var(--hp-4);
+}
+.btn-floating.green { background-color: var(--hp-2) !important; }
+.btn-floating.blue  { background-color: var(--hp-6) !important; }
+/* El rojo se mantiene para eliminar (accion peligrosa). */
+
+/* Botones flotantes de la esquina */
+.fixed-action-btn > .btn-floating.red { background-color: var(--hp-7) !important; }
+.fixed-action-btn .btn-floating.yellow { background-color: var(--hp-1) !important; }
+.fixed-action-btn .btn-floating.orange { background-color: var(--hp-2) !important; }
+.fixed-action-btn .btn-floating.purple { background-color: var(--hp-4) !important; }
+.fixed-action-btn .btn-floating.pink   { background-color: var(--hp-6) !important; }
+
+/* ---------- Formularios ---------- */
+input:not([type]):focus:not([readonly]),
+input[type=text]:not(.browser-default):focus:not([readonly]),
+input[type=password]:not(.browser-default):focus:not([readonly]),
+input[type=email]:not(.browser-default):focus:not([readonly]),
+input[type=number]:not(.browser-default):focus:not([readonly]),
+input[type=date]:not(.browser-default):focus:not([readonly]),
+textarea.materialize-textarea:focus:not([readonly]) {
+    border-bottom: 1px solid var(--hp-5) !important;
+    box-shadow: 0 1px 0 0 var(--hp-5) !important;
+}
+input:not([type]):focus:not([readonly]) + label,
+input[type=text]:not(.browser-default):focus:not([readonly]) + label,
+input[type=password]:not(.browser-default):focus:not([readonly]) + label,
+input[type=email]:not(.browser-default):focus:not([readonly]) + label,
+input[type=number]:not(.browser-default):focus:not([readonly]) + label,
+input[type=date]:not(.browser-default):focus:not([readonly]) + label {
+    color: var(--hp-5) !important;
+}
+.input-field .prefix.active { color: var(--hp-5); }
+select.browser-default {
+    border: 1px solid var(--hp-1);
+    border-radius: 4px;
+}
+select.browser-default:focus {
+    outline: none;
+    border-color: var(--hp-5);
+}
+.dropdown-content li > a,
+.dropdown-content li > span {
+    color: var(--hp-5);
+}
+[type="checkbox"]:checked + label:before { border-right-color: var(--hp-5); border-bottom-color: var(--hp-5); }
+.file-field .btn { background-color: var(--hp-4) !important; }
+
+/* ---------- Pestanas (perfil) ---------- */
+.tabs .tab a { color: var(--hp-6); }
+.tabs .tab a:hover,
+.tabs .tab a.active { color: var(--hp-7); background-color: rgba(122, 208, 228, .25); }
+.tabs .indicator { background-color: var(--hp-3); }
+
+/* ---------- Tablas ---------- */
+table thead,
+table thead th {
+    background-color: var(--hp-6);
+    color: #fff;
+}
+table thead th { padding: 12px 10px; }
+table tbody tr:hover,
+table tr:hover {
+    background-color: rgba(122, 208, 228, .18);
+}
+table tr { border-bottom: 1px solid rgba(0, 102, 125, .15); }
+
+/* ---------- Pantalla de inicio de sesion ---------- */
+body.grey.lighten-2 {
+    background: linear-gradient(160deg, var(--hp-7) 0%, var(--hp-6) 45%, var(--hp-5) 100%) !important;
+    min-height: 100vh;
+}
+body.grey.lighten-2 main { padding-left: 0; }
+body.grey.lighten-2 .card {
+    border-top: 6px solid var(--hp-2);
+    border-radius: 8px;
+}
+body.grey.lighten-2 .card-title { color: var(--hp-7); }
