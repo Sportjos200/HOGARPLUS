@@ -33,9 +33,9 @@ function Leer([string]$valor, [string]$pregunta, [string]$porDefecto = '') {
 }
 
 # Escapa un valor para ponerlo entre comillas simples en PHP.
-function Php([string]$v) { return $v.Replace('\', '\\').Replace("'", "\'") }
+function Format-ParaPhp([string]$v) { return $v.Replace('\', '\\').Replace("'", "\'") }
 # Escapa un valor para ponerlo entre comillas dobles en un archivo de configuracion de curl.
-function Curl([string]$v) { return $v.Replace('\', '\\').Replace('"', '\"') }
+function Format-ParaCurl([string]$v) { return $v.Replace('\', '\\').Replace('"', '\"') }
 
 Write-Host ''
 Write-Host '=== Subir HOGARPLUS a InfinityFree ===' -ForegroundColor Cyan
@@ -75,10 +75,10 @@ try {
     $config = @"
 <?php
 // Datos de conexion del hosting (generado por subir_infinityfree.ps1).
-define('BD_HOST', '$(Php $BdHost)');
-define('BD_USUARIO', '$(Php $Usuario)');
-define('BD_CLAVE', '$(Php $clave)');
-define('BD_NOMBRE', '$(Php $BdNombre)');
+define('BD_HOST', '$(Format-ParaPhp $BdHost)');
+define('BD_USUARIO', '$(Format-ParaPhp $Usuario)');
+define('BD_CLAVE', '$(Format-ParaPhp $clave)');
+define('BD_NOMBRE', '$(Format-ParaPhp $BdNombre)');
 define('BD_PUERTO', 3306);
 "@
     $utf8 = New-Object Text.UTF8Encoding $false
@@ -94,12 +94,12 @@ define('BD_PUERTO', 3306);
     for ($i = 0; $i -lt $total; $i += $lote) {
         $parte = $archivos[$i..([Math]::Min($i + $lote, $total) - 1)]
         $cfg = New-Object Text.StringBuilder
-        [void]$cfg.AppendLine('user = "' + (Curl "${Usuario}:$clave") + '"')
+        [void]$cfg.AppendLine('user = "' + (Format-ParaCurl "${Usuario}:$clave") + '"')
         [void]$cfg.AppendLine('ftp-create-dirs')
         foreach ($a in $parte) {
             $relativo = $a.FullName.Substring($sitio.Length + 1).Replace('\', '/')
             $local = $a.FullName.Replace('\', '/')
-            [void]$cfg.AppendLine('upload-file = "' + (Curl $local) + '"')
+            [void]$cfg.AppendLine('upload-file = "' + (Format-ParaCurl $local) + '"')
             [void]$cfg.AppendLine('url = "ftp://' + $FtpHost + '/htdocs/' + $relativo + '"')
         }
         $archivoCfg = Join-Path $temp 'curl.cfg'
